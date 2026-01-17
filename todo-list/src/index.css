@@ -1,0 +1,147 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap");
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #0b1220; /* dark */
+  --muted: #6b7280; /* gray-500 */
+  --surface-border: #e6e7e9;
+  --max-width: 820px;
+}
+
+/* Basic reset */
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Header at top and centered (minimal) */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--surface);
+  border-bottom: 1px solid var(--surface-border);
+  z-index: 1000;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--text);
+}
+
+/* Push content down so it isn't hidden behind the fixed header */
+.app-content {
+  padding-top: 64px;
+  padding-left: 16px;
+  padding-right: 16px;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Action section (input + button) */
+.action-section {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.add-task {
+  flex: 1 1 auto;
+  padding: 12px 14px;
+  border: 1px solid var(--surface-border);
+  background: transparent;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  color: var(--text);
+}
+
+.add-task:focus {
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.04);
+  border-color: var(--text);
+}
+
+.confirm-change {
+  padding: 10px 14px;
+  background: var(--text);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.confirm-change:hover {
+  opacity: 0.9;
+}
+
+/* Tasks list */
+.tasks {
+  max-width: var(--max-width);
+  margin: 18px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 40px;
+}
+
+/* Individual task styling (subtle) */
+.task-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid var(--surface-border);
+}
+
+.task {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.check-box {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Empty tasks placeholder (large gray letters) */
+.empty-tasks {
+  text-align: center;
+  color: var(--muted);
+  font-size: 32px;
+  font-weight: 600;
+  padding: 56px 12px;
+  user-select: none;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 480px) {
+  .empty-tasks {
+    font-size: 22px;
+    padding: 40px 12px;
+  }
+  .app-header {
+    height: 56px;
+  }
+  .app-content {
+    padding-top: 56px;
+  }
+}
